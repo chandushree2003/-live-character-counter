@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Live Character Counter with Platform Limits</title>
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet"/>
+  <!-- jQuery -->
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+  <style>
+    body {
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      color: #fff;
+      margin: 0;
+      padding: 1rem;
+    }
+    .counter-container {
+      background-color: rgba(255, 255, 255, 0.15);
+      padding: 2rem 3rem;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.37);
+      max-width: 480px;
+      width: 100%;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+    }
+    .counter-container h3 {
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+      text-align: center;
+      text-shadow: 0 1px 4px rgba(0,0,0,0.3);
+    }
+    label {
+      font-weight: 600;
+      letter-spacing: 0.05em;
+    }
+    select.form-select, textarea.form-control {
+      border-radius: 8px;
+      background-color: rgba(255, 255, 255, 0.9);
+      color: #333;
+      font-weight: 500;
+      transition: background-color 0.3s ease;
+    }
+    select.form-select:focus, textarea.form-control:focus {
+      background-color: #fff;
+      color: #222;
+      box-shadow: 0 0 8px 2px rgba(118, 75, 162, 0.7);
+      border-color: #764ba2;
+      outline: none;
+    }
+    #charCount {
+      font-weight: 700;
+      color: #e2e8f0;
+      text-shadow: 0 0 2px rgba(0,0,0,0.2);
+      transition: color 0.3s ease;
+    }
+    #charCount.warning {
+      color: #fbbf24; /* amber */
+      text-shadow: 1px 1px 2px rgba(0,0,0,0.6);
+    }
+    #charCount.limitReached {
+      color: #f87171; /* red */
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.7);
+    }
+    .text-end {
+      font-size: 0.9rem;
+      margin-top: 0.3rem;
+      letter-spacing: 0.03em;
+    }
+  </style>
+</head>
+<body>
+  <div class="counter-container">
+    <h3>Live Character Counter with Platform Limits</h3>
+
+    <div class="mb-3">
+      <label for="platformSelect" class="form-label">Select Platform:</label>
+      <select id="platformSelect" class="form-select">
+        <option value="30">Instagram (30 characters)</option>
+        <option value="40">YouTube (40 characters)</option>
+        <option value="120">Twitter (120 characters)</option>
+        <option value="20">Facebook (20 characters)</option>
+      </select>
+    </div>
+
+    <div class="mb-3">
+      <label for="inputText" class="form-label">Type your content:</label>
+      <textarea id="inputText" class="form-control" rows="5" placeholder="Start typing..."></textarea>
+      <div class="text-end">
+        Characters typed: <span id="charCount">0</span>/<span id="charLimit">30</span>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
